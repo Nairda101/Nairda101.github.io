@@ -49,7 +49,7 @@
 document.querySelectorAll('.toggle input').forEach(r => r.addEventListener('change', () => document.querySelectorAll('[data-junior]').forEach(b => { b.textContent = r.value === 'junior' ? b.dataset.junior : b.dataset.full; })));
 // Background video: choose a show. Holds on the still image when reduced motion is on.
 {
-  const v = document.querySelector('.reel video, .calm video'), picks = [...document.querySelectorAll('.shows [data-t]')], hold = document.getElementById('hold');
+  const v = document.querySelector('.reel video'), picks = [...document.querySelectorAll('.shows [data-t]')], hold = document.getElementById('hold');
   if (v) {
     const go = () => v.play().catch(() => {});
     const show = () => { let on = null; picks.forEach(b => { if (v.currentTime >= +b.dataset.t && v.currentTime < +b.dataset.e) on = b; }); picks.forEach(b => b.setAttribute('aria-pressed', b === on)); };
@@ -60,10 +60,13 @@ document.querySelectorAll('.toggle input').forEach(r => r.addEventListener('chan
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) go();
   }
 }
-// Mockup only: compare the two purples on every page.
+// Family history: flip through starter questions; the wave shifts with each one.
 {
-  const root = document.documentElement;
-  const set = val => { root.dataset.purple = val; try { localStorage.setItem('amm-purple', val); } catch {} document.querySelectorAll('.try input').forEach(i => { i.checked = i.value === val; }); };
-  set(root.dataset.purple);
-  document.querySelectorAll('.try input').forEach(i => i.addEventListener('change', () => set(i.value)));
+  const q = document.getElementById('q'), bars = [...document.querySelectorAll('#qbars i')];
+  const all = ['What did your house sound like growing up?', 'How did you two meet?', 'What did you almost do instead?', 'Who do I remind you of?', 'What was the best day of your life so far?', 'What do you hope we remember?'];
+  let n = 0;
+  document.getElementById('next')?.addEventListener('click', () => {
+    n = (n + 1) % all.length; q.textContent = all[n];
+    const h = bars.map(b => b.style.getPropertyValue('--h')); bars.forEach((b, i) => b.style.setProperty('--h', h[(i + 17) % h.length]));
+  });
 }
