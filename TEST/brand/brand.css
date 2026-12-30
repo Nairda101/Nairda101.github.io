@@ -107,5 +107,5 @@ footer { padding: clamp(56px, 8vw, 104px) var(--g) 32px; } footer h2 { font-size
 @media (max-width: 680px) {
   table, tbody, thead { display: block; } thead tr, tbody tr { display: grid; grid-template-columns: repeat(3, 1fr); } thead tr > :first-child { display: none; } th, td { padding: 10px 10px 10px 0; font-size: .97rem; line-height: 1.4; } tbody th { grid-column: 1/-1; width: auto; padding-bottom: 0; border: 0; color: #d6cfff; } thead h3 { font-size: 1.05rem; } thead b { font-size: 1.6rem; }
 }
-@media (max-width: 480px) { header .btn { display: none; } .boards figure { height: 230px; } }
+@media (max-width: 480px) { header a.btn.btn { display: none; } .boards figure { height: 230px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } #replay { display: none; } }
