@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Adrian Miller Media | Homepage Concept: Stage and Sound</title>
+<link rel="icon" type="image/png" href="../assets/images/MillerMediaLogo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0e17; --text: #3f465a; --line: #d9ddec; --wash: #f1f3fb; --white: #fff;
+  --blue: #4361ee; --blue-deep: #3450d8; --purple: #7b2cbf; --pale: #bbc8ff;
+  --head: Montserrat, sans-serif; --ease: cubic-bezier(.2,.7,.2,1);
+  --gut: max(1.25rem, calc((100vw - 1200px) / 2));
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { margin: 0; background: var(--white); color: var(--text); font: 400 1.0625rem/1.65 "Open Sans", sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--head); color: var(--ink); text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4vw, 3.1rem); font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+img { display: block; max-width: 100%; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.on-dark :focus-visible { outline-color: var(--pale); }
+.skip { position: fixed; top: -6rem; left: 1rem; z-index: 200; padding: .8rem 1rem; background: #fff; color: var(--ink); }
+.skip:focus { top: 1rem; }
+.btn { display: inline-block; padding: .85rem 1.4rem; border: 1px solid transparent; border-radius: .5rem; font: 700 1rem/1.2 var(--head); text-decoration: none; transition: transform .2s var(--ease), background .2s, border-color .2s; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: none; }
+.btn-main { background: var(--blue-deep); color: #fff; }
+.btn-main:hover { background: #2a43c0; }
+.btn-line { border-color: rgba(255,255,255,.45); background: rgba(10,14,23,.35); color: #fff; }
+.btn-line:hover { border-color: #fff; }
+.btn-soft { border-color: #b9c1dd; background: #fff; color: var(--ink); }
+.btn-soft:hover { border-color: var(--ink); }
+.btns { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.pad { padding: clamp(4rem, 8vw, 7rem) var(--gut); }
+
+/* header */
+.top { position: fixed; inset: .75rem 0 auto; z-index: 50; padding-inline: max(.75rem, calc(var(--gut) - 1rem)); }
+.top-in { display: flex; align-items: center; gap: 1.75rem; padding: .6rem .7rem .6rem 1rem; border: 1px solid transparent; border-radius: .75rem; transition: background .3s, box-shadow .3s, border-color .3s; }
+.top a { color: #fff; text-decoration: none; font: 600 .95rem/1.2 var(--head); transition: color .3s; }
+.brand { display: flex; align-items: center; gap: .75rem; margin-right: auto; }
+.brand img { width: 5rem; height: auto; }
+.top nav { display: flex; align-items: center; gap: 1.75rem; }
+.top nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: .4em; }
+.top .btn { padding: .75rem 1.1rem; }
+.top.solid .top-in { background: #fff; border-color: var(--line); box-shadow: 0 10px 30px rgba(10,14,23,.1); }
+.top.solid a:not(.btn) { color: var(--ink); }
+
+/* hero */
+.hero { position: relative; display: flex; align-items: flex-end; min-height: min(56rem, 94svh); overflow: hidden; padding: 9rem var(--gut) clamp(3rem, 6vw, 4.5rem); border-radius: 0 0 clamp(2rem, 7vw, 6rem) clamp(2rem, 7vw, 6rem); background: var(--ink); isolation: isolate; }
+.hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10,14,23,.96) 0%, rgba(10,14,23,.82) 32%, rgba(10,14,23,.12) 66%, rgba(10,14,23,.5) 100%); }
+.hero h1 { color: #fff; font-size: clamp(2.35rem, 6.1vw, 5.4rem); font-weight: 800; line-height: 1.03; letter-spacing: -.035em; }
+.hero p { max-width: 35rem; text-wrap: pretty; margin-top: 1.1rem; color: #e3e7f4; font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+.laurel { position: absolute; right: var(--gut); bottom: clamp(3rem, 6vw, 4.5rem); display: grid; place-content: center; width: 9.5rem; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(140deg, var(--blue), var(--purple)); color: #fff; font: 700 .82rem/1.35 var(--head); text-align: center; text-decoration: none; }
+.laurel strong { display: block; font-size: 1.05rem; font-weight: 800; line-height: 1.15; }
+
+/* clients */
+.clients { padding: 3rem var(--gut) 0; text-align: center; }
+.clients h2 { font-size: 1rem; font-weight: 700; letter-spacing: 0; color: var(--text); }
+.clients ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2.2rem; margin-top: 1rem; }
+.clients li { color: var(--ink); font: 700 1.02rem/1.4 var(--head); }
+
+/* film */
+.work { padding-block: clamp(4rem, 8vw, 6.5rem); }
+.work-head { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; padding-inline: var(--gut); margin-bottom: 2.25rem; }
+.work-head p { margin-top: .7rem; max-width: 34rem; }
+.films { display: grid; gap: 1.1rem; overflow: hidden; padding-block: 1.2rem; }
+.film { --hole: 1.7rem; width: 104%; margin-left: -2%; background: #0a0c12; }
+.film { transform: rotate(-.8deg); }
+.film-run { display: flex; width: max-content; padding-block: 1.9rem; background: radial-gradient(#0000,#0000), repeating-linear-gradient(90deg, #fff 0 .8rem, transparent .8rem var(--hole)) 0 .6rem / 100% .7rem no-repeat, repeating-linear-gradient(90deg, #fff 0 .8rem, transparent .8rem var(--hole)) 0 calc(100% - .6rem) / 100% .7rem no-repeat; animation: drift 90s linear infinite; }
+.film--back .film-run { animation-direction: reverse; animation-duration: 110s; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.films:hover .film-run, .films:focus-within .film-run, .films.paused .film-run { animation-play-state: paused; }
+.frame { position: relative; flex: none; width: clamp(15rem, 25vw, 21rem); aspect-ratio: 16/9; margin-right: .5rem; overflow: hidden; border-radius: .3rem; color: #e3e7f4; text-decoration: none; }
+.frame img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.frame:hover img, .frame:focus-visible img { transform: scale(1.06); }
+.frame span { position: absolute; inset: auto 0 0; padding: 2.4rem .9rem .7rem; background: linear-gradient(0deg, rgba(10,14,23,.95), rgba(10,14,23,.7) 55%, transparent); font-size: .88rem; line-height: 1.35; }
+.frame strong { display: block; color: #fff; font: 700 1rem/1.3 var(--head); }
+.frame:focus-visible { outline: 3px solid var(--pale); outline-offset: -3px; }
+
+/* tickets */
+.rates { background: var(--wash); }
+.rates-head { max-width: 40rem; }
+.rates-head p { margin-top: .8rem; }
+.tickets { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2.5rem; }
+.ticket { display: grid; grid-template-columns: 1fr 9.5rem; color: var(--text); text-decoration: none; filter: drop-shadow(0 8px 16px rgba(10,14,60,.09)); transition: transform .3s var(--ease), filter .3s; }
+.ticket > div { padding: 1.7rem; background: #fff; }
+.ticket > div:first-child { border-radius: .8rem 0 0 .8rem; -webkit-mask: radial-gradient(circle at 100% 0, #0000 .7rem, #000 .72rem) top/100% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 .7rem, #000 .72rem) bottom/100% 51% no-repeat; mask: radial-gradient(circle at 100% 0, #0000 .7rem, #000 .72rem) top/100% 51% no-repeat, radial-gradient(circle at 100% 100%, #0000 .7rem, #000 .72rem) bottom/100% 51% no-repeat; }
+.ticket .stub { display: grid; align-content: center; justify-items: center; padding: 1rem; border-left: 2px dashed rgba(255,255,255,.45); border-radius: 0 .8rem .8rem 0; background: linear-gradient(150deg, var(--blue-deep), var(--purple)); color: #fff; line-height: 1.3; -webkit-mask: radial-gradient(circle at 0 0, #0000 .7rem, #000 .72rem) top/100% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 .7rem, #000 .72rem) bottom/100% 51% no-repeat; mask: radial-gradient(circle at 0 0, #0000 .7rem, #000 .72rem) top/100% 51% no-repeat, radial-gradient(circle at 0 100%, #0000 .7rem, #000 .72rem) bottom/100% 51% no-repeat; }
+.ticket h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -.02em; }
+.ticket p { margin-top: .4rem; font-size: 1rem; }
+.stub strong { font: 800 2.15rem/1.1 var(--head); letter-spacing: -.03em; }
+.stub em { margin-top: .5rem; font: 600 .88rem var(--head); text-decoration: underline; text-underline-offset: .25em; }
+.ticket:hover { transform: translateY(-4px) rotate(-.6deg); filter: drop-shadow(0 16px 24px rgba(10,14,60,.16)); }
+.rates-note { margin-top: 1.75rem; }
+.rates-note a, .story a:not(.btn) { color: var(--blue-deep); font-weight: 600; }
+
+/* phone vs show */
+.compare { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+.compare p { margin-top: 1rem; }
+.compare dl { margin: 1.6rem 0 0; }
+.compare dt { color: var(--ink); font: 700 1.05rem/1.4 var(--head); }
+.compare dd { margin: .15rem 0 1.1rem; }
+.reel { position: relative; display: block; width: 100%; aspect-ratio: 16/9; padding: 0; overflow: hidden; border: 0; border-radius: 1.1rem; background: var(--ink); box-shadow: 0 24px 50px rgba(10,14,60,.22); }
+.reel img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.reel:hover img { transform: scale(1.04); }
+.reel span { position: absolute; left: 50%; bottom: 9%; display: flex; align-items: center; gap: .6rem; padding: .7rem 1.2rem .7rem .9rem; border-radius: 3rem; background: #fff; color: var(--ink); font: 700 .98rem/1 var(--head); transform: translateX(-50%); white-space: nowrap; }
+.reel svg { width: 1.3rem; fill: var(--blue-deep); }
+
+/* listen */
+.listen { border-radius: clamp(2rem, 7vw, 6rem); background: linear-gradient(140deg, #0a0e17, #151a45 65%, #35175c); color: #cfd5ea; }
+.listen h2 { color: #fff; }
+.listen-head { display: flex; align-items: end; justify-content: space-between; gap: 1.5rem; }
+.listen-head p { max-width: 34rem; margin-top: .8rem; }
+.tracks { margin-top: 2rem; }
+.track { display: grid; grid-template-columns: auto 14rem 1fr 3rem; align-items: center; gap: 1.4rem; padding: 1.1rem 0; border-top: 1px solid rgba(255,255,255,.16); }
+.track button { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border: 0; border-radius: 50%; background: #fff; transition: transform .2s var(--ease); }
+.track button:hover { transform: scale(1.07); }
+.track button svg { width: 1.5rem; fill: var(--ink); }
+.i-pause, .playing .i-play { display: none; }
+.playing .i-pause { display: block; }
+.track-name strong { display: block; color: #fff; font: 700 1.1rem/1.35 var(--head); }
+.track-name span { font-size: .92rem; }
+.wave { position: relative; height: 3.6rem; }
+.bars { display: flex; align-items: center; gap: 2px; height: 100%; }
+.bars i { flex: 1; height: var(--h); min-height: 3px; border-radius: 2px; background: #6470a8; transform-origin: center; transition: background .15s; }
+.bars i.on { background: linear-gradient(0deg, #b57bf0, #8fa4ff); }
+.wave input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wave:has(input:focus-visible) { outline: 3px solid var(--pale); outline-offset: 4px; }
+.time { font-variant-numeric: tabular-nums; text-align: right; }
+.listen .btn-line { flex: none; }
+
+/* story */
+.story { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(2.5rem, 7vw, 6.5rem); }
+.portrait { border-radius: 1.1rem; overflow: hidden; box-shadow: 0 24px 50px rgba(10,14,60,.2); transform: rotate(-2.5deg); transition: transform .6s var(--ease), opacity .7s var(--ease); }
+.portrait:hover { transform: none; }
+.portrait img { width: 100%; height: auto; }
+.story p { margin-top: 1.1rem; max-width: 36rem; }
+
+/* end */
+.end { position: relative; padding: clamp(4rem, 8vw, 6.5rem) var(--gut) 2rem; border-radius: clamp(2rem, 7vw, 6rem) clamp(2rem, 7vw, 6rem) 0 0; background: var(--ink); color: #cfd5ea; }
+.end h2 { max-width: 14em; color: #fff; font-size: clamp(2.1rem, 5.2vw, 4.2rem); }
+.end > p { max-width: 34rem; margin-top: 1rem; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; margin-top: clamp(3.5rem, 7vw, 6rem); padding-top: 1.75rem; border-top: 1px solid rgba(255,255,255,.16); font-size: .95rem; }
+.foot img { width: 8rem; height: auto; }
+.foot ul { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.foot a { color: #fff; text-underline-offset: .3em; }
+
+.tabs { display: none; }
+dialog { width: min(68rem, calc(100% - 2rem)); padding: 0; border: 0; border-radius: 1rem; overflow: hidden; background: var(--ink); color: #fff; }
+dialog::backdrop { background: rgba(5,7,14,.85); }
+.dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem .7rem .7rem 1.2rem; font: 700 1rem var(--head); }
+.dlg-head button { padding: .55rem 1rem; border: 1px solid rgba(255,255,255,.4); border-radius: .5rem; background: none; color: #fff; }
+dialog iframe { display: block; width: 100%; aspect-ratio: 16/9; border: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo { animation: pull 9s var(--ease) both; }
+  .hero h1, .hero p, .hero .btns { animation: rise .8s var(--ease) both; }
+  .hero p { animation-delay: .15s; } .hero .btns { animation-delay: .3s; }
+  .laurel { animation: roll 1.1s var(--ease) .6s both; }
+  .js [data-reveal] { transition: opacity .7s var(--ease), transform .7s var(--ease), filter .3s; }
+  .js [data-reveal]:not(.in) { opacity: 0; transform: translateY(22px); }
+  .js .bars i { transition: background .15s, transform .7s var(--ease) calc(var(--n) * 9ms); }
+  .js .track:not(.in) .bars i { transform: scaleY(.05); }
+}
+@keyframes pull { from { transform: scale(1.12); } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes roll { from { opacity: 0; transform: rotate(-160deg) scale(.4); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .film-run { animation: none; } .film { overflow-x: auto; }
+  .film-toggle { display: none; }
+  * { transition: none !important; }
+}
+@media (max-width: 900px) {
+  .top nav { display: none; }
+  .top { position: absolute; }
+  .top.solid .top-in { background: none; border-color: transparent; box-shadow: none; }
+  .top.solid a:not(.btn) { color: #fff; }
+  .hero { min-height: 92svh; padding-bottom: 6.5rem; }
+  .hero-photo { height: 74%; object-position: 50% 20%; }
+  .hero::after { background: linear-gradient(0deg, var(--ink) 26%, rgba(10,14,23,.88) 48%, rgba(10,14,23,.05) 74%, rgba(10,14,23,.6) 100%); }
+  .laurel { display: none; }
+  .tickets, .compare, .story { grid-template-columns: 1fr; }
+  .portrait { max-width: 24rem; }
+  .track { grid-template-columns: auto 1fr auto; gap: .8rem 1rem; }
+  .wave { grid-column: 1 / -1; grid-row: 2; height: 3rem; }
+  .listen-head { flex-direction: column; align-items: flex-start; }
+  .foot { padding-bottom: 5.5rem; }
+  .tabs { position: fixed; inset: auto .75rem calc(.75rem + env(safe-area-inset-bottom)); z-index: 60; display: grid; grid-template-columns: repeat(5, 1fr); max-width: 30rem; margin-inline: auto; padding: .35rem; border: 1px solid var(--line); border-radius: 1.1rem; background: rgba(255,255,255,.96); box-shadow: 0 12px 34px rgba(10,14,23,.25); }
+  .tabs a { display: grid; justify-items: center; gap: .2rem; padding: .5rem .1rem; border-radius: .8rem; color: var(--ink); font: 600 .75rem/1.2 var(--head); text-decoration: none; }
+  .tabs svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabs a:last-child { background: var(--blue-deep); color: #fff; }
+}
+@media (max-width: 520px) {
+  .work-head { flex-direction: column; align-items: flex-start; }
+  .reel span { bottom: 4%; padding: .5rem .9rem .5rem .7rem; font-size: .88rem; }
+  .ticket { grid-template-columns: 1fr 7rem; }
+  .ticket > div { padding: 1.25rem; }
+  .ticket .stub { padding: .6rem; }
+  .stub strong { font-size: 1.75rem; }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#main"><img src="../assets/images/optimized/logo-icon.webp" width="320" height="99" alt="">Adrian Miller Media</a>
+  <nav aria-label="Primary"><a href="#work">Work</a><a href="#rates">Rates</a><a href="#listen">Listen</a><a href="#story">About</a><a class="btn btn-main" href="../request/">Start your project</a></nav>
+</div></header>
+
+<main id="main">
+  <section class="hero on-dark">
+    <picture><source media="(max-width: 900px)" srcset="../assets/images/optimized/hero-mobile.webp" width="863" height="1200"><img class="hero-photo" src="../assets/images/optimized/hero-1920.webp" width="1920" height="1080" fetchpriority="high" alt="The full cast of The Wizard of Oz on stage"></picture>
+    <div>
+      <h1>Your performance,<br>beautifully captured.</h1>
+      <p>I'm Adrian Miller. I record theatre, concerts, dance and family stories across the Salt Lake area, with sound as good as the picture.</p>
+      <div class="btns"><a class="btn btn-main" href="../request/">Start your project</a><a class="btn btn-line" href="#work">See the work</a></div>
+    </div>
+    <a class="laurel" href="../audio/"><strong>Best Original Score</strong>Zepstone Film Awards 2022</a>
+  </section>
+
+  <section class="clients"><h2>Trusted by</h2><ul><li>Hunter High School</li><li>Valley Junior High School</li><li>Working with Lemons</li><li>Pepperjack Pictures</li><li>Excellence in the Community</li><li>R&amp;O Construction</li><li>Extra Space Storage</li><li>The Church of Jesus Christ of Latter-day Saints</li></ul></section>
+
+  <section class="work" id="work">
+    <div class="work-head" data-reveal><div><h2>Roll the film.</h2><p>School musicals, short films, family histories and training videos. Pick any frame to watch it.</p></div><button class="btn btn-soft film-toggle" type="button" aria-pressed="false">Pause film</button></div>
+    <div class="films"><div class="film "><div class="film-run"><a class="frame" href="https://youtu.be/pzWouHYJeug" data-video="pzWouHYJeug" data-title="The Little Mermaid"><img src="../assets/images/optimized/work/little-mermaid.webp" width="640" height="360" alt=""><span><strong>The Little Mermaid</strong>Hunter High School</span></a><a class="frame" href="https://youtu.be/IwubXkxULwU" data-video="IwubXkxULwU" data-title="It Was Meant to Be"><img src="../assets/images/optimized/work/meant-to-be.webp" width="640" height="360" alt=""><span><strong>It Was Meant to Be</strong>Family documentary</span></a><a class="frame" href="https://youtu.be/yvm_IgeO3M0" data-video="yvm_IgeO3M0" data-title="Aladdin Jr."><img src="../assets/images/optimized/work/aladdin-jr.webp" width="640" height="360" alt=""><span><strong>Aladdin Jr.</strong>Valley Junior High</span></a><a class="frame" href="https://youtu.be/aOITNfZBLZA" data-video="aOITNfZBLZA" data-title="Family History Sessions"><img src="../assets/images/optimized/work/family-history.webp" width="640" height="360" alt=""><span><strong>Family History Sessions</strong>Life story interview</span></a><a class="frame" href="https://youtu.be/VbX4nv4THoI" data-video="VbX4nv4THoI" data-title="Theatre Showreel"><img src="../assets/images/optimized/work/theatre-showreel.webp" width="640" height="360" alt=""><span><strong>Theatre Showreel</strong>Multi-camera highlights</span></a>
+<a class="frame" href="https://youtu.be/pzWouHYJeug" data-video="pzWouHYJeug" data-title="The Little Mermaid" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/little-mermaid.webp" width="640" height="360" alt=""><span><strong>The Little Mermaid</strong>Hunter High School</span></a><a class="frame" href="https://youtu.be/IwubXkxULwU" data-video="IwubXkxULwU" data-title="It Was Meant to Be" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/meant-to-be.webp" width="640" height="360" alt=""><span><strong>It Was Meant to Be</strong>Family documentary</span></a><a class="frame" href="https://youtu.be/yvm_IgeO3M0" data-video="yvm_IgeO3M0" data-title="Aladdin Jr." aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/aladdin-jr.webp" width="640" height="360" alt=""><span><strong>Aladdin Jr.</strong>Valley Junior High</span></a><a class="frame" href="https://youtu.be/aOITNfZBLZA" data-video="aOITNfZBLZA" data-title="Family History Sessions" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/family-history.webp" width="640" height="360" alt=""><span><strong>Family History Sessions</strong>Life story interview</span></a><a class="frame" href="https://youtu.be/VbX4nv4THoI" data-video="VbX4nv4THoI" data-title="Theatre Showreel" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/theatre-showreel.webp" width="640" height="360" alt=""><span><strong>Theatre Showreel</strong>Multi-camera highlights</span></a>
+<a class="frame" href="https://youtu.be/pzWouHYJeug" data-video="pzWouHYJeug" data-title="The Little Mermaid" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/little-mermaid.webp" width="640" height="360" alt=""><span><strong>The Little Mermaid</strong>Hunter High School</span></a><a class="frame" href="https://youtu.be/IwubXkxULwU" data-video="IwubXkxULwU" data-title="It Was Meant to Be" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/meant-to-be.webp" width="640" height="360" alt=""><span><strong>It Was Meant to Be</strong>Family documentary</span></a><a class="frame" href="https://youtu.be/yvm_IgeO3M0" data-video="yvm_IgeO3M0" data-title="Aladdin Jr." aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/aladdin-jr.webp" width="640" height="360" alt=""><span><strong>Aladdin Jr.</strong>Valley Junior High</span></a><a class="frame" href="https://youtu.be/aOITNfZBLZA" data-video="aOITNfZBLZA" data-title="Family History Sessions" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/family-history.webp" width="640" height="360" alt=""><span><strong>Family History Sessions</strong>Life story interview</span></a><a class="frame" href="https://youtu.be/VbX4nv4THoI" data-video="VbX4nv4THoI" data-title="Theatre Showreel" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/theatre-showreel.webp" width="640" height="360" alt=""><span><strong>Theatre Showreel</strong>Multi-camera highlights</span></a>
+<a class="frame" href="https://youtu.be/pzWouHYJeug" data-video="pzWouHYJeug" data-title="The Little Mermaid" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/little-mermaid.webp" width="640" height="360" alt=""><span><strong>The Little Mermaid</strong>Hunter High School</span></a><a class="frame" href="https://youtu.be/IwubXkxULwU" data-video="IwubXkxULwU" data-title="It Was Meant to Be" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/meant-to-be.webp" width="640" height="360" alt=""><span><strong>It Was Meant to Be</strong>Family documentary</span></a><a class="frame" href="https://youtu.be/yvm_IgeO3M0" data-video="yvm_IgeO3M0" data-title="Aladdin Jr." aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/aladdin-jr.webp" width="640" height="360" alt=""><span><strong>Aladdin Jr.</strong>Valley Junior High</span></a><a class="frame" href="https://youtu.be/aOITNfZBLZA" data-video="aOITNfZBLZA" data-title="Family History Sessions" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/family-history.webp" width="640" height="360" alt=""><span><strong>Family History Sessions</strong>Life story interview</span></a><a class="frame" href="https://youtu.be/VbX4nv4THoI" data-video="VbX4nv4THoI" data-title="Theatre Showreel" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/theatre-showreel.webp" width="640" height="360" alt=""><span><strong>Theatre Showreel</strong>Multi-camera highlights</span></a></div></div><div class="film film--back"><div class="film-run"><a class="frame" href="https://youtu.be/lhN0GZ6aZRw" data-video="lhN0GZ6aZRw" data-title="It Is Clean"><img src="../assets/images/optimized/work/it-is-clean.webp" width="640" height="360" alt=""><span><strong>It Is Clean</strong>Award-winning film score</span></a><a class="frame" href="https://youtu.be/FFOmcK0oxLA" data-video="FFOmcK0oxLA" data-title="Outbreak Health"><img src="../assets/images/optimized/work/outbreak-health.webp" width="640" height="360" alt=""><span><strong>Outbreak Health</strong>App campaign</span></a><a class="frame" href="https://youtu.be/Z5tJQ3EyxNI" data-video="Z5tJQ3EyxNI" data-title="Sintel"><img src="../assets/images/optimized/work/sintel.webp" width="640" height="360" alt=""><span><strong>Sintel</strong>Sound design and foley</span></a><a class="frame" href="https://youtu.be/LmTQ9Yk23uk" data-video="LmTQ9Yk23uk" data-title="Construction Safety"><img src="../assets/images/optimized/work/safety-training.webp" width="640" height="360" alt=""><span><strong>Construction Safety</strong>Training video</span></a><a class="frame" href="https://youtu.be/udAnCyI_Mmg" data-video="udAnCyI_Mmg" data-title="Ultimate Business Quest"><img src="../assets/images/optimized/work/business-quest.webp" width="640" height="360" alt=""><span><strong>Ultimate Business Quest</strong>Editing and sound effects</span></a><a class="frame" href="https://youtu.be/bPnIDHsZkVk" data-video="bPnIDHsZkVk" data-title="Dialogue and ADR"><img src="../assets/images/optimized/work/dialogue-adr.webp" width="640" height="360" alt=""><span><strong>Dialogue and ADR</strong>Cleanup and mixing</span></a>
+<a class="frame" href="https://youtu.be/lhN0GZ6aZRw" data-video="lhN0GZ6aZRw" data-title="It Is Clean" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/it-is-clean.webp" width="640" height="360" alt=""><span><strong>It Is Clean</strong>Award-winning film score</span></a><a class="frame" href="https://youtu.be/FFOmcK0oxLA" data-video="FFOmcK0oxLA" data-title="Outbreak Health" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/outbreak-health.webp" width="640" height="360" alt=""><span><strong>Outbreak Health</strong>App campaign</span></a><a class="frame" href="https://youtu.be/Z5tJQ3EyxNI" data-video="Z5tJQ3EyxNI" data-title="Sintel" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/sintel.webp" width="640" height="360" alt=""><span><strong>Sintel</strong>Sound design and foley</span></a><a class="frame" href="https://youtu.be/LmTQ9Yk23uk" data-video="LmTQ9Yk23uk" data-title="Construction Safety" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/safety-training.webp" width="640" height="360" alt=""><span><strong>Construction Safety</strong>Training video</span></a><a class="frame" href="https://youtu.be/udAnCyI_Mmg" data-video="udAnCyI_Mmg" data-title="Ultimate Business Quest" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/business-quest.webp" width="640" height="360" alt=""><span><strong>Ultimate Business Quest</strong>Editing and sound effects</span></a><a class="frame" href="https://youtu.be/bPnIDHsZkVk" data-video="bPnIDHsZkVk" data-title="Dialogue and ADR" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/dialogue-adr.webp" width="640" height="360" alt=""><span><strong>Dialogue and ADR</strong>Cleanup and mixing</span></a>
+<a class="frame" href="https://youtu.be/lhN0GZ6aZRw" data-video="lhN0GZ6aZRw" data-title="It Is Clean" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/it-is-clean.webp" width="640" height="360" alt=""><span><strong>It Is Clean</strong>Award-winning film score</span></a><a class="frame" href="https://youtu.be/FFOmcK0oxLA" data-video="FFOmcK0oxLA" data-title="Outbreak Health" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/outbreak-health.webp" width="640" height="360" alt=""><span><strong>Outbreak Health</strong>App campaign</span></a><a class="frame" href="https://youtu.be/Z5tJQ3EyxNI" data-video="Z5tJQ3EyxNI" data-title="Sintel" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/sintel.webp" width="640" height="360" alt=""><span><strong>Sintel</strong>Sound design and foley</span></a><a class="frame" href="https://youtu.be/LmTQ9Yk23uk" data-video="LmTQ9Yk23uk" data-title="Construction Safety" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/safety-training.webp" width="640" height="360" alt=""><span><strong>Construction Safety</strong>Training video</span></a><a class="frame" href="https://youtu.be/udAnCyI_Mmg" data-video="udAnCyI_Mmg" data-title="Ultimate Business Quest" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/business-quest.webp" width="640" height="360" alt=""><span><strong>Ultimate Business Quest</strong>Editing and sound effects</span></a><a class="frame" href="https://youtu.be/bPnIDHsZkVk" data-video="bPnIDHsZkVk" data-title="Dialogue and ADR" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/dialogue-adr.webp" width="640" height="360" alt=""><span><strong>Dialogue and ADR</strong>Cleanup and mixing</span></a>
+<a class="frame" href="https://youtu.be/lhN0GZ6aZRw" data-video="lhN0GZ6aZRw" data-title="It Is Clean" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/it-is-clean.webp" width="640" height="360" alt=""><span><strong>It Is Clean</strong>Award-winning film score</span></a><a class="frame" href="https://youtu.be/FFOmcK0oxLA" data-video="FFOmcK0oxLA" data-title="Outbreak Health" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/outbreak-health.webp" width="640" height="360" alt=""><span><strong>Outbreak Health</strong>App campaign</span></a><a class="frame" href="https://youtu.be/Z5tJQ3EyxNI" data-video="Z5tJQ3EyxNI" data-title="Sintel" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/sintel.webp" width="640" height="360" alt=""><span><strong>Sintel</strong>Sound design and foley</span></a><a class="frame" href="https://youtu.be/LmTQ9Yk23uk" data-video="LmTQ9Yk23uk" data-title="Construction Safety" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/safety-training.webp" width="640" height="360" alt=""><span><strong>Construction Safety</strong>Training video</span></a><a class="frame" href="https://youtu.be/udAnCyI_Mmg" data-video="udAnCyI_Mmg" data-title="Ultimate Business Quest" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/business-quest.webp" width="640" height="360" alt=""><span><strong>Ultimate Business Quest</strong>Editing and sound effects</span></a><a class="frame" href="https://youtu.be/bPnIDHsZkVk" data-video="bPnIDHsZkVk" data-title="Dialogue and ADR" aria-hidden="true" tabindex="-1"><img src="../assets/images/optimized/work/dialogue-adr.webp" width="640" height="360" alt=""><span><strong>Dialogue and ADR</strong>Cleanup and mixing</span></a></div></div></div>
+  </section>
+
+  <section class="rates pad" id="rates">
+    <div class="rates-head" data-reveal><h2>Pick your ticket.</h2><p>Starting prices are right here, so you can plan your budget before we ever talk.</p></div>
+    <div class="tickets"><a class="ticket" href="../rates-theatre/" data-reveal><div><h3>Theatre</h3><p>Junior shows from $250, full-length productions from $375. Add cameras as your show needs them.</p></div><div class="stub"><span>from</span><strong>$250</strong><em>See rates</em></div></a><a class="ticket" href="../rates-concert/" data-reveal><div><h3>Concerts</h3><p>Choirs, bands and orchestras, from an audio-only recording to multi-camera video.</p></div><div class="stub"><span>from</span><strong>$175</strong><em>See rates</em></div></a><a class="ticket" href="../rates-dance/" data-reveal><div><h3>Dance recitals</h3><p>The whole stage in frame, so no formation gets missed.</p></div><div class="stub"><span>from</span><strong>$250</strong><em>See rates</em></div></a><a class="ticket" href="../rates-familyhistory/" data-reveal><div><h3>Family history</h3><p>Up to two hours of interview, recorded in the comfort of home.</p></div><div class="stub"><span>from</span><strong>$400</strong><em>See rates</em></div></a></div>
+    <p class="rates-note" data-reveal>Need a podcast mix, a video edit or something else? <a href="../contact/">Tell me about it.</a></p>
+  </section>
+
+  <section class="compare pad">
+    <div data-reveal>
+      <h2>Couldn't a parent just film it?</h2>
+      <p>Sure, and they'll be glad they did. But a phone in row twelve hears row eleven. Here's what a multi-camera package gives you instead.</p>
+      <dl>
+        <dt>Sound straight from the board</dt><dd>You hear the performers, not the audience around the camera.</dd>
+        <dt>More than one angle</dt><dd>Wide for the staging, tight for the faces.</dd>
+        <dt>A finished film</dt><dd>Edited, color corrected and mixed, ready to share with your cast.</dd>
+      </dl>
+    </div>
+    <button class="reel on-dark" type="button" data-video="VbX4nv4THoI" data-title="Theatre Showreel" data-reveal><img src="../assets/images/optimized/work/theatre-showreel.webp" width="1280" height="720" loading="lazy" alt=""><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch the showreel</span></button>
+  </section>
+
+  <section class="listen pad on-dark" id="listen">
+    <div class="listen-head" data-reveal><div><h2>Now close your eyes.</h2><p>Half of a great video is what you hear. These are songs I recorded and mixed, and scores I wrote.</p></div><a class="btn btn-line" href="../audio/">More audio work</a></div>
+    <ul class="tracks"><li class="track"><button type="button" aria-label="Play Awake"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="track-name"><strong>Awake</strong><span>Theo Tamber · Recorded and mixed</span></div><div class="wave"><div class="bars" aria-hidden="true"><i style="--h:13%"></i><i style="--h:14%"></i><i style="--h:20%"></i><i style="--h:14%"></i><i style="--h:11%"></i><i style="--h:28%"></i><i style="--h:24%"></i><i style="--h:38%"></i><i style="--h:37%"></i><i style="--h:34%"></i><i style="--h:34%"></i><i style="--h:43%"></i><i style="--h:41%"></i><i style="--h:28%"></i><i style="--h:25%"></i><i style="--h:28%"></i><i style="--h:42%"></i><i style="--h:45%"></i><i style="--h:29%"></i><i style="--h:48%"></i><i style="--h:36%"></i><i style="--h:52%"></i><i style="--h:38%"></i><i style="--h:60%"></i><i style="--h:49%"></i><i style="--h:26%"></i><i style="--h:50%"></i><i style="--h:48%"></i><i style="--h:50%"></i><i style="--h:34%"></i><i style="--h:55%"></i><i style="--h:61%"></i><i style="--h:35%"></i><i style="--h:22%"></i><i style="--h:51%"></i><i style="--h:68%"></i><i style="--h:66%"></i><i style="--h:100%"></i><i style="--h:96%"></i><i style="--h:84%"></i><i style="--h:94%"></i><i style="--h:85%"></i><i style="--h:82%"></i><i style="--h:64%"></i><i style="--h:67%"></i><i style="--h:63%"></i><i style="--h:69%"></i><i style="--h:65%"></i><i style="--h:66%"></i><i style="--h:66%"></i><i style="--h:68%"></i><i style="--h:70%"></i><i style="--h:74%"></i><i style="--h:76%"></i><i style="--h:72%"></i><i style="--h:69%"></i><i style="--h:72%"></i><i style="--h:70%"></i><i style="--h:66%"></i><i style="--h:69%"></i><i style="--h:59%"></i><i style="--h:37%"></i><i style="--h:4%"></i><i style="--h:4%"></i></div><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in Awake"></div><span class="time">3:10</span><audio preload="none" src="../assets/audio/Awake%20(By%20Taylor%20Miller).mp3"></audio></li><li class="track"><button type="button" aria-label="Play Outer Rim"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="track-name"><strong>Outer Rim</strong><span>Original score · Sci-fi theme</span></div><div class="wave"><div class="bars" aria-hidden="true"><i style="--h:11%"></i><i style="--h:11%"></i><i style="--h:11%"></i><i style="--h:11%"></i><i style="--h:11%"></i><i style="--h:11%"></i><i style="--h:11%"></i><i style="--h:9%"></i><i style="--h:9%"></i><i style="--h:9%"></i><i style="--h:9%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:8%"></i><i style="--h:7%"></i><i style="--h:12%"></i><i style="--h:16%"></i><i style="--h:28%"></i><i style="--h:15%"></i><i style="--h:25%"></i><i style="--h:24%"></i><i style="--h:21%"></i><i style="--h:45%"></i><i style="--h:53%"></i><i style="--h:31%"></i><i style="--h:68%"></i><i style="--h:58%"></i><i style="--h:49%"></i><i style="--h:35%"></i><i style="--h:36%"></i><i style="--h:41%"></i><i style="--h:45%"></i><i style="--h:45%"></i><i style="--h:39%"></i><i style="--h:43%"></i><i style="--h:45%"></i><i style="--h:44%"></i><i style="--h:42%"></i><i style="--h:37%"></i><i style="--h:41%"></i><i style="--h:35%"></i><i style="--h:41%"></i><i style="--h:40%"></i><i style="--h:29%"></i><i style="--h:33%"></i><i style="--h:51%"></i><i style="--h:20%"></i><i style="--h:23%"></i><i style="--h:53%"></i><i style="--h:20%"></i><i style="--h:21%"></i><i style="--h:52%"></i><i style="--h:100%"></i><i style="--h:95%"></i><i style="--h:87%"></i><i style="--h:96%"></i><i style="--h:98%"></i><i style="--h:98%"></i><i style="--h:87%"></i><i style="--h:77%"></i><i style="--h:64%"></i><i style="--h:29%"></i><i style="--h:7%"></i><i style="--h:4%"></i></div><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in Outer Rim"></div><span class="time">2:43</span><audio preload="none" src="../assets/audio/OUTER%20RIM.mp3"></audio></li><li class="track"><button type="button" aria-label="Play Relic"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="track-name"><strong>Relic</strong><span>Original score · Video game concept</span></div><div class="wave"><div class="bars" aria-hidden="true"><i style="--h:15%"></i><i style="--h:25%"></i><i style="--h:31%"></i><i style="--h:54%"></i><i style="--h:46%"></i><i style="--h:58%"></i><i style="--h:53%"></i><i style="--h:49%"></i><i style="--h:36%"></i><i style="--h:27%"></i><i style="--h:32%"></i><i style="--h:59%"></i><i style="--h:41%"></i><i style="--h:46%"></i><i style="--h:37%"></i><i style="--h:21%"></i><i style="--h:36%"></i><i style="--h:49%"></i><i style="--h:33%"></i><i style="--h:50%"></i><i style="--h:50%"></i><i style="--h:42%"></i><i style="--h:57%"></i><i style="--h:37%"></i><i style="--h:37%"></i><i style="--h:36%"></i><i style="--h:47%"></i><i style="--h:60%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:76%"></i><i style="--h:64%"></i><i style="--h:65%"></i><i style="--h:82%"></i><i style="--h:58%"></i><i style="--h:56%"></i><i style="--h:92%"></i><i style="--h:100%"></i><i style="--h:88%"></i><i style="--h:77%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:43%"></i><i style="--h:39%"></i><i style="--h:40%"></i><i style="--h:42%"></i><i style="--h:47%"></i><i style="--h:44%"></i><i style="--h:81%"></i><i style="--h:69%"></i><i style="--h:63%"></i><i style="--h:74%"></i><i style="--h:53%"></i><i style="--h:52%"></i><i style="--h:55%"></i><i style="--h:85%"></i><i style="--h:52%"></i><i style="--h:60%"></i><i style="--h:70%"></i><i style="--h:59%"></i><i style="--h:37%"></i><i style="--h:42%"></i><i style="--h:60%"></i><i style="--h:23%"></i></div><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in Relic"></div><span class="time">3:33</span><audio preload="none" src="../assets/audio/Relic%20Full%20Playthrough%20Demo(Mastered).mp3"></audio></li><li class="track"><button type="button" aria-label="Play Mystery Theme"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="track-name"><strong>Mystery Theme</strong><span>Original score · Theme demo</span></div><div class="wave"><div class="bars" aria-hidden="true"><i style="--h:4%"></i><i style="--h:6%"></i><i style="--h:4%"></i><i style="--h:6%"></i><i style="--h:12%"></i><i style="--h:4%"></i><i style="--h:14%"></i><i style="--h:10%"></i><i style="--h:4%"></i><i style="--h:10%"></i><i style="--h:12%"></i><i style="--h:5%"></i><i style="--h:8%"></i><i style="--h:18%"></i><i style="--h:7%"></i><i style="--h:9%"></i><i style="--h:7%"></i><i style="--h:9%"></i><i style="--h:8%"></i><i style="--h:9%"></i><i style="--h:15%"></i><i style="--h:13%"></i><i style="--h:18%"></i><i style="--h:19%"></i><i style="--h:17%"></i><i style="--h:16%"></i><i style="--h:18%"></i><i style="--h:22%"></i><i style="--h:19%"></i><i style="--h:30%"></i><i style="--h:25%"></i><i style="--h:37%"></i><i style="--h:47%"></i><i style="--h:30%"></i><i style="--h:36%"></i><i style="--h:61%"></i><i style="--h:45%"></i><i style="--h:40%"></i><i style="--h:66%"></i><i style="--h:48%"></i><i style="--h:38%"></i><i style="--h:65%"></i><i style="--h:65%"></i><i style="--h:87%"></i><i style="--h:65%"></i><i style="--h:56%"></i><i style="--h:65%"></i><i style="--h:60%"></i><i style="--h:65%"></i><i style="--h:68%"></i><i style="--h:63%"></i><i style="--h:63%"></i><i style="--h:100%"></i><i style="--h:57%"></i><i style="--h:9%"></i><i style="--h:5%"></i><i style="--h:5%"></i><i style="--h:4%"></i><i style="--h:8%"></i><i style="--h:5%"></i><i style="--h:6%"></i><i style="--h:11%"></i><i style="--h:6%"></i><i style="--h:4%"></i></div><input type="range" min="0" max="100" step="0.1" value="0" aria-label="Seek in Mystery Theme"></div><span class="time">1:16</span><audio preload="none" src="../assets/audio/Mystery%20Theme%20ALT%20Endingmaster.mp3"></audio></li></ul>
+  </section>
+
+  <section class="story pad" id="story">
+    <div class="portrait" data-reveal><img src="../assets/images/optimized/adrian-headshot.webp" width="704" height="704" loading="lazy" alt="Adrian Miller"></div>
+    <div data-reveal>
+      <h2>I've stood on that stage too.</h2>
+      <p>I'm Adrian. From age ten I was performing: trumpet, piano, and singing in bands, choirs and musicals. As a kid I didn't just watch movies, I memorized how they sounded.</p>
+      <p>That turned into degrees in Music Recording Technology and Digital Audio, and a job I love: helping other people's performances last.</p>
+      <div class="btns"><a class="btn btn-soft" href="../about/">Read my story</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="end on-dark">
+  <h2>When does your curtain go up?</h2>
+  <p>Send me the date, the venue and what you're picturing. If the budget is tight, tell me that too and we'll find a package that fits.</p>
+  <div class="btns"><a class="btn btn-main" href="../request/">Start your project</a><a class="btn btn-line" href="../contact/">Ask a question</a></div>
+  <div class="foot">
+    <img src="../assets/images/optimized/logo-light.webp" width="744" height="391" loading="lazy" alt="Miller Media">
+    <ul><li><a href="https://www.youtube.com/@adrianmillermedia">YouTube</a></li><li><a href="https://www.instagram.com/admillermusic/">Instagram</a></li><li><a href="https://soundcloud.com/adrian-miller-music">SoundCloud</a></li><li><a href="https://www.linkedin.com/in/adrian-d-millermusic/">LinkedIn</a></li></ul>
+    <span>&copy; 2026 Adrian Miller Media. Homepage concept.</span>
+  </div>
+</footer>
+
+<nav class="tabs" aria-label="Quick links">
+  <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 12h4M17 12h4"/></svg>Work</a>
+  <a href="#rates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4zM14 7v10"/></svg>Rates</a>
+  <a href="#listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg>Listen</a>
+  <a href="#story"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>About</a>
+  <a href="../request/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Start</a>
+</nav>
+
+<dialog aria-labelledby="dlg-title"><div class="dlg-head"><span id="dlg-title"></span><button type="button">Close</button></div><div class="dlg-body"></div></dialog>
+
+<script>
+(function () {
+  var $ = function (s, r) { return Array.from((r || document).querySelectorAll(s)); };
+  var top = document.querySelector('.top');
+  var onScroll = function () { top.classList.toggle('solid', scrollY > 40); };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Reveal once on scroll; waveforms grow out of a flat line.
+  var items = $('[data-reveal], .track');
+  $('.bars').forEach(function (b) { $('i', b).forEach(function (bar, n) { bar.style.setProperty('--n', n); }); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(function (i) { io.observe(i); });
+  } else items.forEach(function (i) { i.classList.add('in'); });
+
+  var films = document.querySelector('.films'), toggle = document.querySelector('.film-toggle');
+  toggle.addEventListener('click', function () {
+    var p = films.classList.toggle('paused');
+    toggle.setAttribute('aria-pressed', p); toggle.textContent = p ? 'Play film' : 'Pause film';
+  });
+
+  // Videos play on the page; without JavaScript the frames still link to YouTube.
+  var dlg = document.querySelector('dialog'), body = dlg.querySelector('.dlg-body');
+  $('[data-video]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault(); stopAll();
+      document.getElementById('dlg-title').textContent = el.dataset.title;
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + el.dataset.video + '?autoplay=1&rel=0';
+      f.title = el.dataset.title; f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      body.replaceChildren(f); dlg.showModal();
+    });
+  });
+  dlg.querySelector('button').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { body.replaceChildren(); });
+
+  // Audio: one track at a time, progress painted onto its real waveform.
+  var audios = $('audio');
+  function stopAll(except) { audios.forEach(function (a) { if (a !== except) a.pause(); }); }
+  $('.track').forEach(function (t) {
+    var a = t.querySelector('audio'), btn = t.querySelector('button'), seek = t.querySelector('input'), time = t.querySelector('.time');
+    var bars = $('.bars i', t), name = t.querySelector('strong').textContent, pending = null;
+    var fmt = function (s) { return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); };
+    var paint = function (p) { bars.forEach(function (b, i) { b.classList.toggle('on', i / bars.length < p); }); seek.value = p * 100; };
+    var state = function () { var on = !a.paused; t.classList.toggle('playing', on); btn.setAttribute('aria-label', (on ? 'Pause ' : 'Play ') + name); };
+    var play = function () { stopAll(a); var r = a.play(); if (r) r.catch(function () { time.textContent = 'Error'; state(); }); };
+    btn.addEventListener('click', function () { a.paused ? play() : a.pause(); });
+    a.addEventListener('play', state); a.addEventListener('pause', state);
+    a.addEventListener('ended', function () { a.currentTime = 0; paint(0); state(); });
+    a.addEventListener('loadedmetadata', function () { if (pending !== null) { a.currentTime = pending * a.duration; pending = null; } });
+    a.addEventListener('timeupdate', function () { if (a.duration && pending === null) { paint(a.currentTime / a.duration); time.textContent = fmt(a.currentTime); } });
+    seek.addEventListener('input', function () { var p = seek.value / 100; paint(p); if (a.duration) a.currentTime = p * a.duration; else { pending = p; a.load(); } });
+    seek.addEventListener('change', function () { if (a.paused) play(); });
+  });
+}());
+</script>
+</body>
+</html>
